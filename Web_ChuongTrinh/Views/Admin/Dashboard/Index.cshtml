@@ -1,0 +1,91 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan Quản trị";
+    ViewData["ActiveNav"] = "Dashboard";
+}
+
+<section class="admin-page-header">
+    <div>
+        <span class="admin-kicker">VKIT 2025 - 2026 • BẢNG ĐIỀU KHIỂN</span>
+        <h1 class="admin-page-title">Tổng quan Quản trị Trình chiếu</h1>
+        <p class="admin-page-subtitle">Quản lý ảnh trình chiếu Trang chủ, các nút điều hướng Giao diện 2 và nội dung Giao diện con.</p>
+    </div>
+    <div class="admin-header-actions">
+        <a href="/Admin/Slides/Create" class="admin-btn admin-btn--primary">+ Thêm Slide</a>
+        <a href="/Admin/Buttons/Create" class="admin-btn admin-btn--secondary">+ Thêm Button &amp; Trang</a>
+    </div>
+</section>
+
+<section class="admin-stats-grid" aria-label="Thống kê nội dung">
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Slide Trang chủ</span>
+        <div class="admin-stat-value">@Model.TotalSlides</div>
+        <div class="admin-stat-meta">Đang hiển thị: <strong>@Model.ActiveSlides</strong></div>
+        <a href="/Admin/Slides" class="admin-stat-link">Quản lý Slide →</a>
+    </article>
+
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Button Giao diện 2</span>
+        <div class="admin-stat-value">@Model.TotalButtons</div>
+        <div class="admin-stat-meta">Đang hiển thị: <strong>@Model.ActiveButtons</strong></div>
+        <a href="/Admin/Buttons" class="admin-stat-link">Quản lý Button →</a>
+    </article>
+
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Giao diện con</span>
+        <div class="admin-stat-value">@Model.TotalPages</div>
+        <div class="admin-stat-meta">Đang hoạt động: <strong>@Model.ActivePages</strong></div>
+        <a href="/hub" target="_blank" rel="noopener" class="admin-stat-link">Mở Giao diện 2 ↗</a>
+    </article>
+
+    <article class="admin-stat-card">
+        <span class="admin-stat-label">Khối nội dung</span>
+        <div class="admin-stat-value">@Model.TotalBlocks</div>
+        <div class="admin-stat-meta">Văn bản, Ảnh, Video, HTML</div>
+        <a href="/Admin/Buttons" class="admin-stat-link">Chỉnh sửa nội dung →</a>
+    </article>
+</section>
+
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2 class="admin-card-title">Các Giao diện con gần đây</h2>
+            <p class="admin-card-subtitle">Truy cập nhanh để chỉnh sửa khối nội dung hoặc xem trước trang trình chiếu.</p>
+        </div>
+        <a href="/Admin/Buttons/Create" class="admin-btn admin-btn--primary">+ Tạo Button &amp; Trang mới</a>
+    </div>
+
+    @if (Model.RecentPages.Count > 0)
+    {
+        <div class="admin-list">
+            @foreach (var item in Model.RecentPages)
+            {
+                <article class="admin-item-card">
+                    <div class="admin-item-main">
+                        <div class="admin-item-badges">
+                            <span class="admin-badge @(item.IsActive ? "admin-badge--active" : "admin-badge--inactive")">
+                                @(item.IsActive ? "Đang hiển thị" : "Đang ẩn")
+                            </span>
+                            <span class="admin-badge admin-badge--neutral">@item.BlockCount khối nội dung</span>
+                        </div>
+                        <h3 class="admin-item-title">@item.Title</h3>
+                        <p class="admin-item-meta">
+                            Nút: <strong>@item.ButtonLabel</strong> • Đường dẫn: <code>/page/@item.Slug</code>
+                        </p>
+                    </div>
+                    <div class="admin-item-actions">
+                        <a href="/Admin/Pages/Edit/@item.PageId" class="admin-btn admin-btn--primary">Sửa nội dung</a>
+                        <a href="/page/@item.Slug" target="_blank" rel="noopener" class="admin-btn admin-btn--ghost">Xem trang ↗</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="admin-empty-state">
+            <p>Chưa có giao diện con nào. Hãy tạo một Button mới trên Giao diện 2 để hệ thống tự động tạo trang liên kết.</p>
+            <a href="/Admin/Buttons/Create" class="admin-btn admin-btn--primary">+ Tạo Button đầu tiên</a>
+        </div>
+    }
+</section>

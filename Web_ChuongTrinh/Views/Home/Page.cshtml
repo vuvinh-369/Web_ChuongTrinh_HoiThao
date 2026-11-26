@@ -1,0 +1,141 @@
+@using Web_ChuongTrinh.Models.Entities
+@model Web_ChuongTrinh.Models.ViewModels.ShowcasePageViewModel
+@{
+    Layout = "_ShowcaseLayout";
+    ViewData["Title"] = Model.Title;
+    ViewData["MainClass"] = "showcase-main--page";
+}
+
+<article class="page-container">
+    <header class="page-header">
+        @if (!string.IsNullOrWhiteSpace(Model.ButtonLabel) && !string.Equals(Model.ButtonLabel.Trim(), Model.Title.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            <span class="vkit-kicker">@Model.ButtonLabel</span>
+        }
+        <h1 class="page-title">@Model.Title</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="page-description">@Model.Description</p>
+        }
+    </header>
+
+    @if (Model.Blocks.Count > 0)
+    {
+        <section class="page-blocks" aria-label="Nội dung chi tiết">
+            @foreach (var block in Model.Blocks)
+            {
+                switch (block.BlockType)
+                {
+                    case BlockType.HeadingText:
+                        <section class="page-block page-block--heading" data-block-type="HeadingText">
+                            @if (!string.IsNullOrWhiteSpace(block.Title))
+                            {
+                                <h2 class="block-title">@block.Title</h2>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(block.Content))
+                            {
+                                <div class="block-text">@block.Content</div>
+                            }
+                        </section>
+                        break;
+
+                    case BlockType.Image:
+                        <figure class="page-block page-block--image" data-block-type="Image">
+                            @if (!string.IsNullOrWhiteSpace(block.Title))
+                            {
+                                <h2 class="block-title">@block.Title</h2>
+                            }
+                            @if (block.SafeMediaUrl is not null)
+                            {
+                                <div class="block-media-wrap">
+                                    <img src="@block.SafeMediaUrl"
+                                         alt="@(string.IsNullOrWhiteSpace(block.Title) ? Model.Title : block.Title)"
+                                         class="block-img" />
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(block.Content))
+                            {
+                                <figcaption class="block-caption">@block.Content</figcaption>
+                            }
+                        </figure>
+                        break;
+
+                    case BlockType.VideoLink:
+                        <section class="page-block page-block--video" data-block-type="VideoLink">
+                            @if (!string.IsNullOrWhiteSpace(block.Title))
+                            {
+                                <h2 class="block-title">@block.Title</h2>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(block.Content))
+                            {
+                                <p class="block-text">@block.Content</p>
+                            }
+                            @if (block.YouTubeEmbedUrl is not null)
+                            {
+                                <div class="video-embed-frame">
+                                    <iframe src="@block.YouTubeEmbedUrl"
+                                            title="@(string.IsNullOrWhiteSpace(block.Title) ? "Video trình chiếu" : block.Title)"
+                                            loading="lazy"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            referrerpolicy="strict-origin-when-cross-origin"
+                                            allowfullscreen></iframe>
+                                </div>
+                            }
+                            else if (block.DirectVideoUrl is not null)
+                            {
+                                <div class="video-embed-frame">
+                                    <video controls
+                                           playsinline
+                                           preload="metadata"
+                                           src="@block.DirectVideoUrl"
+                                           poster="@(string.IsNullOrWhiteSpace(block.VideoPosterUrl) ? null : block.VideoPosterUrl)"
+                                           class="block-video"></video>
+                                </div>
+                            }
+                            else if (block.SafeMediaUrl is not null)
+                            {
+                                <div class="block-media-wrap">
+                                    <img src="@block.SafeMediaUrl"
+                                         alt="@(string.IsNullOrWhiteSpace(block.Title) ? Model.Title : block.Title)"
+                                         class="video-poster-img" />
+                                </div>
+                            }
+                            @if (block.SafeLinkUrl is not null)
+                            {
+                                <div class="video-cta-row">
+                                    <a href="@block.SafeLinkUrl"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="video-link-cta">
+                                        @(string.IsNullOrWhiteSpace(block.LinkLabel) ? "Mở liên kết video" : block.LinkLabel)
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            }
+                        </section>
+                        break;
+
+                    case BlockType.FreeformHtml:
+                        <section class="page-block page-block--rich" data-block-type="FreeformHtml">
+                            @if (!string.IsNullOrWhiteSpace(block.Title))
+                            {
+                                <h2 class="block-title">@block.Title</h2>
+                            }
+                            <div class="showcase-rich-html">@Html.Raw(block.SanitizedHtml)</div>
+                        </section>
+                        break;
+                }
+            }
+        </section>
+    }
+    else
+    {
+        <section class="page-block page-block--empty">
+            <p class="block-text">Nội dung trang đang được cập nhật.</p>
+        </section>
+    }
+</article>
+
+@section FloatingNav {
+    <a href="/hub" class="back-circle-btn" aria-label="Quay lại Giao diện 2" title="Quay lại Giao diện 2">&lt;</a>
+}

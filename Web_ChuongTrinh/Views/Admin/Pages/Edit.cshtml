@@ -1,0 +1,264 @@
+@model AdminPageEditViewModel
+@{
+    ViewData["Title"] = $"Biên tập trang: {Model.Title}";
+    ViewData["ActiveNav"] = "Buttons";
+}
+
+<section class="admin-page-header">
+    <div>
+        <span class="admin-kicker">TRÌNH TẠO NỘI DUNG GIAO DIỆN CON</span>
+        <h1 class="admin-page-title">@Model.Title</h1>
+        <p class="admin-page-subtitle">
+            Button liên kết: <strong>@Model.ButtonLabel</strong> • Đường dẫn khách mời: <code>/page/@Model.Slug</code>
+        </p>
+    </div>
+    <div class="admin-header-actions">
+        <a href="/page/@Model.Slug" target="_blank" rel="noopener" class="admin-btn admin-btn--secondary">Xem trang khách ↗</a>
+        <a href="/Admin/Buttons/Edit/@Model.HubButtonId" class="admin-btn admin-btn--ghost">Sửa Button</a>
+        <a href="/Admin/Buttons" class="admin-btn admin-btn--ghost">← Danh sách Button</a>
+    </div>
+</section>
+
+<!-- 1. Page Metadata Form -->
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2 class="admin-card-title">Thông tin chung của trang</h2>
+            <p class="admin-card-subtitle">Chỉnh sửa tiêu đề, mô tả đầu trang và trạng thái hiển thị cho khách mời.</p>
+        </div>
+        <span class="admin-badge @(Model.IsActive ? "admin-badge--active" : "admin-badge--inactive")">
+            @(Model.IsActive ? "Đang hoạt động" : "Đang ẩn")
+        </span>
+    </div>
+
+    <form action="/Admin/Pages/UpdateMeta/@Model.PageId" method="post" class="admin-form">
+        @Html.AntiForgeryToken()
+        <div class="admin-form-grid">
+            <div class="admin-field admin-field--full">
+                <label for="meta-Title" class="admin-label">Tiêu đề trang *</label>
+                <input type="text" id="meta-Title" name="Title" value="@Model.Title" class="admin-control" required maxlength="200" />
+            </div>
+
+            <div class="admin-field admin-field--full">
+                <label for="meta-Description" class="admin-label">Mô tả ngắn đầu trang</label>
+                <textarea id="meta-Description" name="Description" class="admin-control admin-textarea" rows="2" maxlength="500">@Model.Description</textarea>
+            </div>
+
+            <div class="admin-field admin-field--checkbox">
+                <label class="admin-checkbox-row" for="meta-IsActive">
+                    <input type="checkbox" id="meta-IsActive" name="IsActive" value="true" class="admin-checkbox" @(Model.IsActive ? "checked" : null) />
+                    <input type="hidden" name="IsActive" value="false" />
+                    <span>Kích hoạt hiển thị giao diện con</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--primary">Lưu thông tin trang</button>
+        </div>
+    </form>
+</section>
+
+<!-- 2. Create New Content Block Form -->
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2 class="admin-card-title">+ Thêm khối nội dung mới</h2>
+            <p class="admin-card-subtitle">Hỗ trợ Tiêu đề/Văn bản, Hình ảnh (tải lên hoặc URL), Video/Liên kết và HTML tự do.</p>
+        </div>
+    </div>
+
+    <form action="/Admin/Pages/@Model.PageId/Blocks/Create" method="post" enctype="multipart/form-data" class="admin-form">
+        @Html.AntiForgeryToken()
+        <div class="admin-form-grid">
+            <div class="admin-field">
+                <label for="new-BlockType" class="admin-label">Loại khối nội dung</label>
+                <select id="new-BlockType" name="BlockType" class="admin-control">
+                    <option value="HeadingText">Tiêu đề &amp; Văn bản (HeadingText)</option>
+                    <option value="Image">Hình ảnh (Image)</option>
+                    <option value="VideoLink">Video / Liên kết (VideoLink)</option>
+                    <option value="FreeformHtml">Nội dung HTML tự do (FreeformHtml)</option>
+                </select>
+            </div>
+
+            <div class="admin-field">
+                <label for="new-Title" class="admin-label">Tiêu đề khối</label>
+                <input type="text" id="new-Title" name="Title" class="admin-control" maxlength="250" placeholder="Ví dụ: Giới thiệu tổng quan" />
+            </div>
+
+            <div class="admin-field admin-field--full">
+                <label for="new-Content" class="admin-label">Nội dung văn bản / Mô tả / HTML tự do</label>
+                <textarea id="new-Content" name="Content" class="admin-control admin-textarea" rows="4" placeholder="Nhập nội dung đoạn văn, chú thích ảnh hoặc mã HTML an toàn..."></textarea>
+            </div>
+
+            <div class="admin-field">
+                <label for="new-mediaFile" class="admin-label">Tải tệp ảnh / video (.jpg, .png, .webp, .gif, .mp4, .webm)</label>
+                <input type="file" id="new-mediaFile" name="mediaFile" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm" class="admin-control admin-file-input" />
+            </div>
+
+            <div class="admin-field">
+                <label for="new-MediaUrl" class="admin-label">Hoặc nhập đường dẫn MediaUrl</label>
+                <input type="text" id="new-MediaUrl" name="MediaUrl" class="admin-control" maxlength="500" placeholder="/images/seed/... hoặc https://..." />
+            </div>
+
+            <div class="admin-field">
+                <label for="new-LinkUrl" class="admin-label">Đường dẫn liên kết / YouTube (LinkUrl)</label>
+                <input type="text" id="new-LinkUrl" name="LinkUrl" class="admin-control" maxlength="500" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
+            <div class="admin-field">
+                <label for="new-LinkLabel" class="admin-label">Nhãn nút liên kết (LinkLabel)</label>
+                <input type="text" id="new-LinkLabel" name="LinkLabel" class="admin-control" maxlength="150" placeholder="Ví dụ: Xem video chi tiết" />
+            </div>
+
+            <div class="admin-field">
+                <label for="new-DisplayOrder" class="admin-label">Thứ tự hiển thị</label>
+                <input type="number" id="new-DisplayOrder" name="DisplayOrder" value="@Model.SuggestedNextOrder" class="admin-control" />
+            </div>
+
+            <div class="admin-field admin-field--checkbox">
+                <label class="admin-checkbox-row" for="new-IsActive">
+                    <input type="checkbox" id="new-IsActive" name="IsActive" value="true" class="admin-checkbox" checked />
+                    <input type="hidden" name="IsActive" value="false" />
+                    <span>Hiển thị khối này</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--primary">+ Thêm khối nội dung</button>
+        </div>
+    </form>
+</section>
+
+<!-- 3. Existing Content Blocks -->
+<section class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h2 class="admin-card-title">Danh sách khối nội dung (@Model.Blocks.Count)</h2>
+            <p class="admin-card-subtitle">Sắp xếp thứ tự, chỉnh sửa trực tiếp từng khối hoặc xóa bỏ.</p>
+        </div>
+    </div>
+
+    @if (Model.Blocks.Count > 0)
+    {
+        <div class="admin-block-list">
+            @for (var i = 0; i < Model.Blocks.Count; i++)
+            {
+                var block = Model.Blocks[i];
+                var blockTypeLabel = block.BlockType switch
+                {
+                    BlockType.HeadingText => "Tiêu đề & Văn bản",
+                    BlockType.Image => "Hình ảnh",
+                    BlockType.VideoLink => "Video / Liên kết",
+                    BlockType.FreeformHtml => "HTML tự do",
+                    _ => block.BlockType.ToString()
+                };
+
+                <article class="admin-block-card" id="block-@block.Id">
+                    <div class="admin-block-card-top">
+                        <div class="admin-item-badges">
+                            <span class="admin-badge admin-badge--accent">@blockTypeLabel</span>
+                            <span class="admin-badge admin-badge--neutral">Thứ tự: @block.DisplayOrder</span>
+                            <span class="admin-badge @(block.IsActive ? "admin-badge--active" : "admin-badge--inactive")">
+                                @(block.IsActive ? "Đang hiển thị" : "Đang ẩn")
+                            </span>
+                        </div>
+
+                        <div class="admin-block-quick-actions">
+                            <form action="/Admin/Pages/@Model.PageId/Blocks/Move/@block.Id" method="post" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="direction" value="up" />
+                                <button type="submit" class="admin-btn admin-btn--ghost admin-btn--sm" title="Di chuyển lên">↑ Lên</button>
+                            </form>
+                            <form action="/Admin/Pages/@Model.PageId/Blocks/Move/@block.Id" method="post" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="direction" value="down" />
+                                <button type="submit" class="admin-btn admin-btn--ghost admin-btn--sm" title="Di chuyển xuống">↓ Xuống</button>
+                            </form>
+                            <form action="/Admin/Pages/@Model.PageId/Blocks/Delete/@block.Id" method="post" class="admin-inline-form">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="admin-btn admin-btn--danger admin-btn--sm">Xóa khối</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (block.BlockType == BlockType.Image && !string.IsNullOrWhiteSpace(block.MediaUrl))
+                    {
+                        <div class="admin-block-media-preview">
+                            <img src="@block.MediaUrl" alt="@(block.Title ?? Model.Title)" class="admin-preview-img" />
+                        </div>
+                    }
+
+                    <form action="/Admin/Pages/@Model.PageId/Blocks/Edit/@block.Id" method="post" enctype="multipart/form-data" class="admin-form admin-form--compact">
+                        @Html.AntiForgeryToken()
+                        <div class="admin-form-grid">
+                            <div class="admin-field">
+                                <label for="block-@block.Id-BlockType" class="admin-label">Loại khối</label>
+                                <select id="block-@block.Id-BlockType" name="BlockType" class="admin-control">
+                                    <option value="HeadingText" selected="@(block.BlockType == BlockType.HeadingText ? "selected" : null)">Tiêu đề &amp; Văn bản (HeadingText)</option>
+                                    <option value="Image" selected="@(block.BlockType == BlockType.Image ? "selected" : null)">Hình ảnh (Image)</option>
+                                    <option value="VideoLink" selected="@(block.BlockType == BlockType.VideoLink ? "selected" : null)">Video / Liên kết (VideoLink)</option>
+                                    <option value="FreeformHtml" selected="@(block.BlockType == BlockType.FreeformHtml ? "selected" : null)">Nội dung HTML tự do (FreeformHtml)</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-Title" class="admin-label">Tiêu đề khối</label>
+                                <input type="text" id="block-@block.Id-Title" name="Title" value="@block.Title" class="admin-control" maxlength="250" />
+                            </div>
+
+                            <div class="admin-field admin-field--full">
+                                <label for="block-@block.Id-Content" class="admin-label">Nội dung / Chú thích / HTML</label>
+                                <textarea id="block-@block.Id-Content" name="Content" class="admin-control admin-textarea" rows="3">@block.Content</textarea>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-mediaFile" class="admin-label">Thay tệp media mới (tùy chọn)</label>
+                                <input type="file" id="block-@block.Id-mediaFile" name="mediaFile" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm" class="admin-control admin-file-input" />
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-MediaUrl" class="admin-label">Đường dẫn MediaUrl</label>
+                                <input type="text" id="block-@block.Id-MediaUrl" name="MediaUrl" value="@block.MediaUrl" class="admin-control" maxlength="500" />
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-LinkUrl" class="admin-label">Đường dẫn LinkUrl</label>
+                                <input type="text" id="block-@block.Id-LinkUrl" name="LinkUrl" value="@block.LinkUrl" class="admin-control" maxlength="500" />
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-LinkLabel" class="admin-label">Nhãn liên kết LinkLabel</label>
+                                <input type="text" id="block-@block.Id-LinkLabel" name="LinkLabel" value="@block.LinkLabel" class="admin-control" maxlength="150" />
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="block-@block.Id-DisplayOrder" class="admin-label">Thứ tự</label>
+                                <input type="number" id="block-@block.Id-DisplayOrder" name="DisplayOrder" value="@block.DisplayOrder" class="admin-control" />
+                            </div>
+
+                            <div class="admin-field admin-field--checkbox">
+                                <label class="admin-checkbox-row" for="block-@block.Id-IsActive">
+                                    <input type="checkbox" id="block-@block.Id-IsActive" name="IsActive" value="true" class="admin-checkbox" @(block.IsActive ? "checked" : null) />
+                                    <input type="hidden" name="IsActive" value="false" />
+                                    <span>Hiển thị khối này</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="admin-btn admin-btn--secondary">Lưu thay đổi khối</button>
+                        </div>
+                    </form>
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="admin-empty-state">
+            <p>Trang này chưa có khối nội dung nào. Hãy sử dụng biểu mẫu phía trên để thêm văn bản, hình ảnh, video hoặc HTML.</p>
+        </div>
+    }
+</section>

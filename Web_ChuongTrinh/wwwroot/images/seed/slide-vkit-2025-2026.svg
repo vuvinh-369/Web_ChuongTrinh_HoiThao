@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="bg1" cx="25%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#004AAD"/>
+      <stop offset="50%" stop-color="#002D7A"/>
+      <stop offset="100%" stop-color="#031B54"/>
+    </radialGradient>
+    <linearGradient id="heroRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3131"/>
+      <stop offset="100%" stop-color="#FF9C5F"/>
+    </linearGradient>
+    <linearGradient id="cyanPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5DE0E6"/>
+      <stop offset="100%" stop-color="#004AAD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg1)"/>
+  <circle cx="1320" cy="220" r="340" fill="none" stroke="#5DE0E6" stroke-width="2" stroke-opacity="0.25"/>
+  <circle cx="1320" cy="220" r="240" fill="none" stroke="#38B6FF" stroke-width="3" stroke-opacity="0.35"/>
+  <circle cx="1320" cy="220" r="140" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.2"/>
+  <circle cx="240" cy="760" r="220" fill="#38B6FF" fill-opacity="0.08"/>
+  <rect x="120" y="165" width="320" height="54" rx="27" fill="url(#cyanPill)" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="280" y="200" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">VKIT PRESENTATION</text>
+  <text x="120" y="380" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="112" font-weight="900" fill="url(#heroRed)" letter-spacing="4">VKIT</text>
+  <text x="120" y="495" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="84" font-weight="800" fill="#FFFFFF" letter-spacing="2">2025 - 2026</text>
+  <rect x="120" y="535" width="480" height="6" rx="3" fill="#5DE0E6"/>
+  <text x="120" y="605" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="29" font-weight="600" fill="#F2F1E8">CHƯƠNG TRÌNH TRÌNH CHIẾU &amp; KẾT NỐI ĐỔI MỚI SÁNG TẠO</text>
+  <g transform="translate(1080, 320)">
+    <rect x="0" y="0" width="400" height="430" rx="28" fill="#002D7A" fill-opacity="0.72" stroke="#5DE0E6" stroke-width="2" stroke-opacity="0.6"/>
+    <rect x="36" y="42" width="328" height="72" rx="36" fill="url(#cyanPill)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="200" y="86" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">01 • TIMELINE CHƯƠNG TRÌNH</text>
+    <rect x="36" y="148" width="328" height="72" rx="36" fill="#004AAD" stroke="#CB6CE6" stroke-width="2"/>
+    <text x="200" y="192" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">02 • HẠNG MỤC VINH DANH</text>
+    <rect x="36" y="254" width="328" height="72" rx="36" fill="#0F440F" stroke="#30CF32" stroke-width="2"/>
+    <text x="200" y="298" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">03 • HOẠT ĐỘNG TIÊU BIỂU</text>
+    <text x="200" y="382" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" fill="#5DE0E6" text-anchor="middle">ĐỒNG BỘ TRÌNH CHIẾU ĐA THIẾT BỊ</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+@model AdminButtonFormViewModel
+@{
+    ViewData["Title"] = "Thêm Button mới";
+    ViewData["ActiveNav"] = "Buttons";
+}
+
+<section class="admin-page-header">
+    <div>
+        <span class="admin-kicker">GIAO DIỆN 2</span>
+        <h1 class="admin-page-title">Thêm Button &amp; Tự động tạo Giao diện con</h1>
+        <p class="admin-page-subtitle">Sau khi lưu, hệ thống sẽ tự động tạo Giao diện con và chuyển bạn đến trình chỉnh sửa nội dung.</p>
+    </div>
+    <div class="admin-header-actions">
+        <a href="/Admin/Buttons" class="admin-btn admin-btn--ghost">← Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="admin-card">
+    <form action="/Admin/Buttons/Create" method="post" class="admin-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+        <div class="admin-form-grid">
+            <div class="admin-field admin-field--full">
+                <label asp-for="Label" class="admin-label">Nhãn Button *</label>
+                <input asp-for="Label" name="Label" class="admin-control" required maxlength="150" placeholder="Ví dụ: Sản phẩm công nghệ mới" />
+                <span asp-validation-for="Label" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field admin-field--full">
+                <label asp-for="Subtitle" class="admin-label">Mô tả phụ trên nút</label>
+                <input asp-for="Subtitle" name="Subtitle" class="admin-control" maxlength="300" placeholder="Ví dụ: Khám phá thông số và hình ảnh thực tế" />
+                <span asp-validation-for="Subtitle" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field">
+                <label asp-for="BadgeText" class="admin-label">Nhãn huy hiệu (Badge)</label>
+                <input asp-for="BadgeText" name="BadgeText" class="admin-control" maxlength="20" placeholder="Ví dụ: 01, MỚI, HOT" />
+                <span asp-validation-for="BadgeText" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field">
+                <label asp-for="StyleVariant" class="admin-label">Màu sắc gradient Canva</label>
+                <select asp-for="StyleVariant" name="StyleVariant" class="admin-control">
+                    <option value="cyan-blue">Xanh ngọc → Xanh dương (cyan-blue)</option>
+                    <option value="blue-purple">Xanh dương → Tím hồng (blue-purple)</option>
+                    <option value="green">Xanh lá nổi bật (green)</option>
+                </select>
+                <span asp-validation-for="StyleVariant" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field">
+                <label asp-for="DisplayOrder" class="admin-label">Thứ tự hiển thị</label>
+                <input asp-for="DisplayOrder" name="DisplayOrder" type="number" class="admin-control" />
+                <span asp-validation-for="DisplayOrder" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field admin-field--checkbox">
+                <label class="admin-checkbox-row" for="IsActive">
+                    <input asp-for="IsActive" class="admin-checkbox" />
+                    <span>Hiển thị trên Giao diện 2</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--primary">Tạo Button &amp; Trang mới</button>
+            <a href="/Admin/Buttons" class="admin-btn admin-btn--ghost">Hủy</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,48 @@
+@model Web_ChuongTrinh.Models.ViewModels.ShowcaseHubViewModel
+@{
+    Layout = "_ShowcaseLayout";
+    ViewData["Title"] = "Danh mục Chương trình";
+    ViewData["MainClass"] = "showcase-main--hub";
+}
+
+<div class="hub-container">
+    <header class="hub-header">
+        <span class="vkit-kicker">VKIT 2025 - 2026 • GIAO DIỆN 2</span>
+        <h1 class="hub-title">Danh mục Chương trình</h1>
+        <p class="hub-subtitle">Chọn một nội dung bên dưới để xem thông tin chi tiết.</p>
+    </header>
+
+    @if (Model.Buttons.Count > 0)
+    {
+        <nav class="hub-grid" aria-label="Điều hướng nội dung chương trình">
+            @foreach (var btn in Model.Buttons)
+            {
+                <a href="/page/@btn.Slug" class="hub-pill @btn.VariantCssClass">
+                    @if (!string.IsNullOrWhiteSpace(btn.BadgeText))
+                    {
+                        <span class="hub-pill-badge">@btn.BadgeText</span>
+                    }
+                    <span class="hub-pill-body">
+                        <span class="hub-pill-label">@btn.Label</span>
+                        @if (!string.IsNullOrWhiteSpace(btn.Subtitle))
+                        {
+                            <span class="hub-pill-subtitle">@btn.Subtitle</span>
+                        }
+                    </span>
+                    <span class="hub-pill-arrow" aria-hidden="true">→</span>
+                </a>
+            }
+        </nav>
+    }
+    else
+    {
+        <section class="empty-showcase-card">
+            <h2 class="empty-showcase-title">Chưa có danh mục hiển thị</h2>
+            <p class="empty-showcase-text">Quản trị viên chưa kích hoạt nút điều hướng nào trên Giao diện 2.</p>
+        </section>
+    }
+</div>
+
+@section FloatingNav {
+    <a href="/" class="back-circle-btn" aria-label="Quay lại Trang chủ" title="Quay lại Trang chủ">&lt;</a>
+}

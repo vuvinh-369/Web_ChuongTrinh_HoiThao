@@ -1,0 +1,72 @@
+@model AdminSlideFormViewModel
+@{
+    ViewData["Title"] = "Thêm Slide mới";
+    ViewData["ActiveNav"] = "Slides";
+}
+
+<section class="admin-page-header">
+    <div>
+        <span class="admin-kicker">SLIDE TRANG CHỦ</span>
+        <h1 class="admin-page-title">Thêm Slide mới</h1>
+        <p class="admin-page-subtitle">Tải ảnh trực tiếp từ thiết bị hoặc nhập đường dẫn ảnh hợp lệ.</p>
+    </div>
+    <div class="admin-header-actions">
+        <a href="/Admin/Slides" class="admin-btn admin-btn--ghost">← Quay lại danh sách</a>
+    </div>
+</section>
+
+<section class="admin-card">
+    <form action="/Admin/Slides/Create" method="post" enctype="multipart/form-data" class="admin-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+        <div class="admin-form-grid">
+            <div class="admin-field admin-field--full">
+                <label asp-for="Title" class="admin-label">Tiêu đề slide *</label>
+                <input asp-for="Title" name="Title" class="admin-control" required maxlength="200" placeholder="Ví dụ: Toàn cảnh chương trình VKIT 2025 - 2026" />
+                <span asp-validation-for="Title" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field admin-field--full">
+                <label asp-for="Subtitle" class="admin-label">Mô tả phụ</label>
+                <textarea asp-for="Subtitle" name="Subtitle" class="admin-control admin-textarea" rows="3" maxlength="500" placeholder="Mô tả ngắn hiển thị cùng ảnh trình chiếu..."></textarea>
+                <span asp-validation-for="Subtitle" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field">
+                <label for="imageFile" class="admin-label">Tải tệp ảnh lên (.jpg, .png, .webp, .gif)</label>
+                <input type="file" id="imageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp,.gif" class="admin-control admin-file-input" />
+                <span class="admin-help">Dung lượng tối đa 10 MB. Ưu tiên ảnh tỷ lệ ngang 16:9.</span>
+            </div>
+
+            <div class="admin-field">
+                <label asp-for="ImagePath" class="admin-label">Hoặc nhập đường dẫn / URL ảnh</label>
+                <input asp-for="ImagePath" name="ImagePath" class="admin-control" maxlength="500" placeholder="/images/seed/slide-1.png hoặc https://..." />
+                <span asp-validation-for="ImagePath" class="field-validation-error"></span>
+                <span class="admin-help">Không bắt buộc nếu đã chọn tệp ảnh tải lên.</span>
+            </div>
+
+            <div class="admin-field">
+                <label asp-for="DisplayOrder" class="admin-label">Thứ tự hiển thị</label>
+                <input asp-for="DisplayOrder" name="DisplayOrder" type="number" class="admin-control" />
+                <span asp-validation-for="DisplayOrder" class="field-validation-error"></span>
+            </div>
+
+            <div class="admin-field admin-field--checkbox">
+                <label class="admin-checkbox-row" for="IsActive">
+                    <input asp-for="IsActive" class="admin-checkbox" />
+                    <span>Hiển thị trên Trang chủ</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-btn admin-btn--primary">Lưu Slide</button>
+            <a href="/Admin/Slides" class="admin-btn admin-btn--ghost">Hủy</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

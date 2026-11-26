@@ -1,0 +1,280 @@
+@model Web_ChuongTrinh.Models.ViewModels.LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Đăng nhập Quản trị — VKIT";
+    var nonAdminNotice = ViewData["NonAdminNotice"] as string;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #FFFFFF;
+            background: radial-gradient(circle at 20% 20%, #004AAD 0%, #002D7A 45%, #031B54 100%);
+            background-attachment: fixed;
+        }
+
+        .auth-shell {
+            min-height: 100dvh;
+            display: flex;
+            padding: 1.25rem;
+            overflow-x: hidden;
+        }
+
+        .auth-card {
+            margin: auto;
+            width: 100%;
+            max-width: 460px;
+            background: rgba(3, 27, 84, 0.84);
+            border: 2px solid rgba(255, 255, 255, 0.24);
+            border-radius: 24px;
+            padding: 2rem 1.85rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.42rem 1rem;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #5DE0E6 0%, #004AAD 100%);
+            border: 2px solid #FFFFFF;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .auth-title {
+            margin: 0 0 0.35rem 0;
+            font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+
+        .auth-subtitle {
+            margin: 0 0 1.35rem 0;
+            font-size: 0.95rem;
+            color: #C8D1D9;
+            line-height: 1.45;
+        }
+
+        .notice-box,
+        .validation-summary-errors {
+            background: rgba(255, 49, 49, 0.16);
+            border: 1px solid rgba(255, 156, 95, 0.75);
+            color: #FFE4E1;
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.15rem;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .validation-summary-errors ul {
+            margin: 0;
+            padding-left: 1.15rem;
+        }
+
+        .validation-summary-valid {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.05rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.42rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #F2F1E8;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.7rem 0.95rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.09);
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .form-control::placeholder {
+            color: rgba(200, 209, 217, 0.65);
+        }
+
+        .form-control:focus {
+            border-color: #5DE0E6;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .field-validation-error {
+            display: block;
+            margin-top: 0.35rem;
+            font-size: 0.85rem;
+            color: #FF9C5F;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.35rem 0 1.35rem 0;
+            min-height: 44px;
+        }
+
+        .remember-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #38B6FF;
+            cursor: pointer;
+        }
+
+        .remember-row label {
+            font-size: 0.93rem;
+            color: #F2F1E8;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            min-height: 50px;
+            padding: 0.8rem 1.25rem;
+            border-radius: 999px;
+            border: 2px solid #FFFFFF;
+            background: linear-gradient(90deg, #5DE0E6 0%, #004AAD 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-submit:hover,
+        .btn-submit:focus-visible {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(56, 182, 255, 0.35);
+            outline: none;
+        }
+
+        .auth-footer {
+            margin-top: 1.25rem;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.4rem 0.9rem;
+            color: #38B6FF;
+            font-size: 0.93rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 999px;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        @@media (max-height: 520px) and (orientation: landscape) {
+            .auth-shell {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .auth-card {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .auth-subtitle {
+                margin-bottom: 0.9rem;
+            }
+
+            .form-group {
+                margin-bottom: 0.75rem;
+            }
+
+            .remember-row {
+                margin: 0.2rem 0 0.9rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-card" aria-labelledby="loginHeading">
+            <div class="brand-pill">VKIT • Hệ thống Trình chiếu</div>
+            <h1 id="loginHeading" class="auth-title">Đăng nhập Quản trị</h1>
+            <p class="auth-subtitle">Đăng nhập bằng tài khoản Quản trị viên để quản lý trang chủ, giao diện điều hướng và nội dung trình chiếu.</p>
+
+            @if (!string.IsNullOrWhiteSpace(nonAdminNotice))
+            {
+                <div class="notice-box" role="alert">@nonAdminNotice</div>
+            }
+
+            <form asp-controller="Account" asp-action="Login" method="post" asp-antiforgery="true" novalidate="novalidate">
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="form-group">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" autocomplete="username" autofocus="autofocus" placeholder="Nhập tên đăng nhập" />
+                    <span asp-validation-for="Username"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" placeholder="Nhập mật khẩu" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="remember-row">
+                    <input asp-for="RememberMe" type="checkbox" />
+                    <label asp-for="RememberMe"></label>
+                </div>
+
+                <button type="submit" class="btn-submit">Đăng nhập</button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="/" class="back-link">← Quay lại trang trình chiếu</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

@@ -1,0 +1,110 @@
+﻿@model Web_ChuongTrinh.Models.ViewModels.ShowcaseHomeViewModel
+@{
+    Layout = "_ShowcaseLayout";
+    ViewData["Title"] = "Trang chủ — VKIT 2025 - 2026";
+    ViewData["MainClass"] = "showcase-main--home";
+}
+
+@section TopBar {
+    <header class="showcase-topbar">
+        <span class="showcase-brand-chip">VKIT 2025 - 2026</span>
+        <a href="@(User.IsInRole("Admin") ? "/Admin" : "/Account/Login")"
+           class="admin-entry-pill"
+           aria-label="@(User.IsInRole("Admin") ? "Vào trang Quản trị" : "Đăng nhập Quản trị")">
+            Quản trị
+        </a>
+    </header>
+}
+
+@if (Model.Slides.Count > 0)
+{
+    <section class="slideshow-shell"
+             data-slideshow
+             data-autoplay-ms="7500"
+             aria-roledescription="carousel"
+             aria-label="Trình chiếu chương trình VKIT">
+        <div class="slideshow-viewport" data-slide-viewport>
+            <div class="slideshow-track" data-slide-track data-active-index="0">
+                @for (var i = 0; i < Model.Slides.Count; i++)
+                {
+                    var slide = Model.Slides[i];
+                    var isFirst = i == 0;
+                    <article class="slide-item @(isFirst ? "is-active active" : string.Empty)"
+                             data-slide-index="@i"
+                             data-active="@(isFirst ? "true" : "false")"
+                             aria-hidden="@(isFirst ? "false" : "true")">
+                        <a href="/hub"
+                           class="slide-link"
+                           data-slide-link
+                           aria-label="@slide.Title — Chạm để mở Giao diện 2">
+                            <img src="@slide.ImagePath"
+                                 alt="@slide.Title"
+                                 class="slide-img"
+                                 draggable="false" />
+                            <div class="slide-overlay">
+                                <span class="slide-kicker">VKIT 2025 - 2026</span>
+                                <h1 class="slide-title">@slide.Title</h1>
+                                @if (!string.IsNullOrWhiteSpace(slide.Subtitle))
+                                {
+                                    <p class="slide-subtitle">@slide.Subtitle</p>
+                                }
+                                <span class="slide-cta-pill">Khám phá chương trình <span aria-hidden="true">→</span></span>
+                            </div>
+                        </a>
+                    </article>
+                }
+            </div>
+
+            @if (Model.Slides.Count > 1)
+            {
+                <button type="button"
+                        class="slide-nav-btn slide-nav-prev"
+                        data-slide-prev
+                        aria-label="Slide trước">
+                    ‹
+                </button>
+                <button type="button"
+                        class="slide-nav-btn slide-nav-next"
+                        data-slide-next
+                        aria-label="Slide sau">
+                    ›
+                </button>
+            }
+        </div>
+
+        @if (Model.Slides.Count > 1)
+        {
+            <div class="slide-indicators" role="tablist" aria-label="Chọn trang trình chiếu">
+                @for (var i = 0; i < Model.Slides.Count; i++)
+                {
+                    var slide = Model.Slides[i];
+                    var isFirst = i == 0;
+                    <button type="button"
+                            role="tab"
+                            class="slide-dot @(isFirst ? "is-active active" : string.Empty)"
+                            data-slide-to="@i"
+                            aria-selected="@(isFirst ? "true" : "false")"
+                            aria-current="@(isFirst ? "true" : "false")"
+                            aria-label="Slide @(i + 1): @slide.Title">
+                        <span class="slide-dot-index">@(i + 1)</span>
+                        <span class="slide-dot-label">@slide.Title</span>
+                    </button>
+                }
+            </div>
+        }
+    </section>
+}
+else
+{
+    <section class="empty-showcase-card">
+        <span class="vkit-kicker">VKIT 2025 - 2026</span>
+        <h1 class="empty-showcase-title">Trình chiếu Chương trình VKIT</h1>
+        <p class="empty-showcase-text">Hiện chưa có ảnh trình chiếu. Chạm nút bên dưới để mở danh mục chương trình.</p>
+        <a href="/hub" data-slide-link class="hub-pill hub-pill--cyan-blue empty-hub-link">
+            <span class="hub-pill-body">
+                <span class="hub-pill-label">Mở Giao diện 2</span>
+            </span>
+            <span class="hub-pill-arrow" aria-hidden="true">→</span>
+        </a>
+    </section>
+}

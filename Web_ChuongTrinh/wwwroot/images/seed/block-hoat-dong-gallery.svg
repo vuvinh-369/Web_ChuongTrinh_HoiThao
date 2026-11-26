@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="bgGal" cx="20%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#004AAD"/>
+      <stop offset="50%" stop-color="#002D7A"/>
+      <stop offset="100%" stop-color="#031B54"/>
+    </radialGradient>
+    <linearGradient id="greenPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#30CF32"/>
+      <stop offset="100%" stop-color="#0F440F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGal)"/>
+  <text x="100" y="120" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#30CF32" letter-spacing="3">ĐIỂM NHẤN SỰ KIỆN 2025 - 2026</text>
+  <text x="100" y="185" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="54" font-weight="900" fill="#FFFFFF">TOÀN CẢNH HOẠT ĐỘNG TIÊU BIỂU</text>
+  <g transform="translate(100, 250)">
+    <rect width="440" height="520" rx="28" fill="#002D7A" stroke="#5DE0E6" stroke-width="3"/>
+    <rect x="28" y="28" width="384" height="220" rx="20" fill="#031B54" stroke="#38B6FF" stroke-width="2"/>
+    <circle cx="220" cy="138" r="56" fill="#5DE0E6" fill-opacity="0.2" stroke="#5DE0E6" stroke-width="3"/>
+    <text x="220" y="150" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="36" font-weight="900" fill="#5DE0E6" text-anchor="middle">12+</text>
+    <text x="220" y="315" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">HỘI THẢO CÔNG NGHỆ</text>
+    <text x="220" y="365" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">Cập nhật xu hướng AI, Cloud</text>
+    <text x="220" y="400" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">và Kiến trúc hệ thống hiện đại</text>
+    <rect x="90" y="440" width="260" height="48" rx="24" fill="#004AAD" stroke="#5DE0E6" stroke-width="2"/>
+    <text x="220" y="471" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">CHUỖI TECH TALK</text>
+  </g>
+  <g transform="translate(580, 250)">
+    <rect width="440" height="520" rx="28" fill="#002D7A" stroke="#30CF32" stroke-width="3"/>
+    <rect x="28" y="28" width="384" height="220" rx="20" fill="#031B54" stroke="#30CF32" stroke-width="2"/>
+    <circle cx="220" cy="138" r="56" fill="#30CF32" fill-opacity="0.2" stroke="#30CF32" stroke-width="3"/>
+    <text x="220" y="150" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="36" font-weight="900" fill="#30CF32" text-anchor="middle">30+</text>
+    <text x="220" y="315" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">CUỘC THI SÁNG TẠO</text>
+    <text x="220" y="365" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">Hơn 30 sáng kiến thực tế</text>
+    <text x="220" y="400" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">ứng dụng vào vận hành VKIT</text>
+    <rect x="90" y="440" width="260" height="48" rx="24" fill="url(#greenPill)" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="220" y="471" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">INNOVATION LAB</text>
+  </g>
+  <g transform="translate(1060, 250)">
+    <rect width="440" height="520" rx="28" fill="#002D7A" stroke="#FF9C5F" stroke-width="3"/>
+    <rect x="28" y="28" width="384" height="220" rx="20" fill="#031B54" stroke="#FF9C5F" stroke-width="2"/>
+    <circle cx="220" cy="138" r="56" fill="#FF9C5F" fill-opacity="0.2" stroke="#FF9C5F" stroke-width="3"/>
+    <text x="220" y="150" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="34" font-weight="900" fill="#FF9C5F" text-anchor="middle">100%</text>
+    <text x="220" y="315" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">KẾT NỐI CỘNG ĐỒNG</text>
+    <text x="220" y="365" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">Giao lưu, chia sẻ tri thức</text>
+    <text x="220" y="400" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" fill="#C8D1D9" text-anchor="middle">và đồng hành phát triển bền vững</text>
+    <rect x="90" y="440" width="260" height="48" rx="24" fill="#FF3131" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="220" y="471" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">VKIT COMMUNITY</text>
+  </g>
+</svg>
